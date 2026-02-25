@@ -1,0 +1,9 @@
+<div class="container">
+	<h1>Add a new evaluation</h1>
+
+	<%= simple_form_for [@restaurant, @review] do |f| %>
+    <%= f.input :content, label: "Please describe your experience :" %>
+    <%= f.input :rating, as: :integer, input_html: { min: 0, max: 5, step: 1 } %>
+		<%= f.button :submit, "Add this new comment", class: "btn btn-success" %>
+	<% end %>
+</div>

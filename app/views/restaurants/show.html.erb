@@ -1,0 +1,29 @@
+<p style="color: green"><%= notice %></p>
+
+<div class="container mt-3">
+
+  <%= render @restaurant %>
+
+  <p><strong>Reviews</strong></p>
+  <ul class="list-group">
+    <% @restaurant.reviews.each do |review| %>
+      <div>
+        <li class="list-group-item">
+        Content : <%= review.content %>
+      </li>
+      </div>
+      <div>
+        <li class="list-group-item">
+          Rating : <%= review.rating %>
+        </li>
+      </div>
+    <% end %>
+  </ul>
+  <br>
+  <div class="mt-3 mb-3">
+    <%= link_to "Add a comment", new_restaurant_review_path(@restaurant), class: "btn btn-success" %>
+  </div>
+  <div class="mt-3 mb-3">
+    <%= link_to "Back to restaurants", restaurants_path, class: "btn btn-primary" %>
+  </div>
+</div>
